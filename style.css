@@ -1,0 +1,86 @@
+:root{
+  --paper:#efe6db;        /* warm paper */
+  --grid:#b9a99933;       /* subtle grid lines */
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --accent:#3b82f6;
+  --danger:#dc2626;
+  --shadow:0 10px 24px rgba(0,0,0,.08);
+  --radius:18px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font:16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  color:var(--ink);
+  background:#f4f5f7;
+}
+
+.wrap{max-width:1200px;margin:40px auto;padding:0 16px}
+
+/* Topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+.topbar h1{margin:0;font-size:22px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls input{
+  width:280px;max-width:48vw;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;outline:none
+}
+.controls input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #3b82f622}
+button{
+  padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:var(--shadow)
+}
+button:hover{filter:brightness(.95)}
+button.danger{background:var(--danger)}
+label.import span{display:inline-block;background:#10b981;color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;box-shadow:var(--shadow)}
+
+/* Board grid-paper background like your template */
+.board{
+  background:
+    repeating-linear-gradient(to right, transparent 0, transparent 29px, var(--grid) 30px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--grid) 30px),
+    var(--paper);
+  border-radius: var(--radius);
+  border-top-right-radius: 44px;
+  box-shadow: var(--shadow);
+  padding:16px;
+}
+
+/* Notes grid (multiple editable notes) */
+.notes-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap:16px;
+}
+
+/* Individual note card */
+.note{
+  background: #ffffffcc;
+  backdrop-filter: blur(2px);
+  border-radius:14px;
+  padding:12px;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  min-height:180px;
+}
+
+.note-head{
+  display:flex; gap:8px; align-items:center; justify-content:space-between; margin-bottom:8px;
+}
+.note .title{
+  width:100%; border:0; background:transparent; font-size:16px; font-weight:700; outline:none; padding:6px 8px; border-radius:8px;
+}
+.note .content{
+  width:100%; flex:1; min-height:110px; resize:vertical;
+  border:0; background:transparent; outline:none; padding:8px; border-radius:8px; font-size:15px;
+  line-height:1.5;
+}
+
+.note-actions{display:flex;gap:6px}
+.note .pin{background:#fff;color:#111;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px}
+.note .del{background:var(--danger)}
+.note.pinned{outline:2px dashed #f59e0b; outline-offset:2px}
+
+.meta{margin-top:6px;color:var(--muted);font-size:12px;display:flex;justify-content:flex-end}

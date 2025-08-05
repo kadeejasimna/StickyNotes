@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes – Multi</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <h1>🗒️Notes</h1>
+      <div class="controls">
+        <input id="search" type="text" placeholder="Search notes…"/>
+        <button id="addNote">+ New Note</button>
+        <button id="exportBtn">Export</button>
+        <label class="import">
+          <input id="importFile" type="file" accept="application/json" hidden/>
+          <span>Import</span>
+        </label>
+        <button id="clearAll" class="danger">Clear All</button>
+      </div>
+    </header>
+
+    <!-- Board with grid-paper background -->
+    <main class="board">
+      <section class="notes-grid" id="notesGrid"></section>
+    </main>
+  </div>
+
+  <template id="note-tpl">
+    <article class="note">
+      <div class="note-head">
+        <input class="title" placeholder="Title"/>
+        <div class="note-actions">
+          <button class="pin" title="Pin">📌</button>
+          <button class="del danger" title="Delete">✖</button>
+        </div>
+      </div>
+      <textarea class="content" placeholder="Write here…"></textarea>
+      <div class="meta"><time class="time"></time></div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
